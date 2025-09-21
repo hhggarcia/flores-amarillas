@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.time-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 4s ease-in-out;
+}
+
+.morning {
+    /* background-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80'); */
+    background-image: url('./assets/morning.jpeg');
+}
+
+.afternoon {
+    /* background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80'); */
+    background-image: url('./assets/afternoon.jpeg');
+}
+
+.evening {
+    /* background-image: url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80'); */
+    background-image: url('./assets/evening.jpeg');
+}
+
+.night {
+    /* background-image: url('https://images.unsplash.com/photo-1532978379177-9d89bdfaad5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80'); */
+    background-image: url('./assets/night.jpeg');
+    background-position: center bottom;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    height: 100vh;
+    width: 100%;
+}
+
+h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #FFEB3B;
+    text-shadow: 0 0 15px rgba(255, 235, 59, 0.7);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    max-width: 800px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: 300;
+}
+
+.quote-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 30px 0;
+    width: 85%;
+    max-width: 900px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    position: relative;
+}
+
+.quote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    position: absolute;
+    width: 90%;
+    padding: 15px;
+    text-align: center;
+}
+
+.quote.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quote i {
+    color: #FFEB3B;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.quote i.fa-quote-left {
+    margin-right: 15px;
+    align-self: flex-start;
+    margin-top: -5px;
+}
+
+.quote i.fa-quote-right {
+    margin-left: 15px;
+    align-self: flex-end;
+    margin-bottom: -5px;
+}
+
+.quote-text {
+    font-size: 1.8rem;
+    font-style: italic;
+    line-height: 1.5;
+    display: inline;
+    margin: 0;
+    padding: 0 5px;
+}
+
+.sunflower-field {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.controls {
+    position: absolute;
+    bottom: 30px;
+    z-index: 4;
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background: rgba(255, 235, 59, 0.3);
+    transform: translateY(-3px);
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    z-index: 4;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Animaciones */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.7; filter: brightness(1); }
+    50% { opacity: 1; filter: brightness(1.3); }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .quote-text {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .quote-text {
+        font-size: 1.5rem;
+    }
+    
+    .quote i {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 { 
+        font-size: 2.8rem; 
+        margin-bottom: 15px;
+    }
+    
+    .subtitle { 
+        font-size: 1.3rem; 
+        margin-bottom: 30px;
+    }
+    
+    .quote-container {
+        width: 90%;
+        padding: 20px;
+        min-height: 160px;
+    }
+    
+    .quote-text {
+        font-size: 1.4rem;
+        line-height: 1.4;
+    }
+    
+    .quote i {
+        font-size: 1.2rem;
+    }
+    
+    .quote i.fa-quote-left {
+        margin-right: 10px;
+    }
+    
+    .quote i.fa-quote-right {
+        margin-left: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    h1 { 
+        font-size: 2.2rem; 
+    }
+    
+    .subtitle { 
+        font-size: 1.1rem; 
+        margin-bottom: 25px;
+    }
+    
+    .quote-container {
+        width: 95%;
+        padding: 15px;
+        min-height: 140px;
+        margin: 20px 0;
+    }
+    
+    .quote-text {
+        font-size: 1.2rem;
+        line-height: 1.3;
+    }
+    
+    .quote i {
+        font-size: 1rem;
+    }
+    
+    .quote i.fa-quote-left {
+        margin-right: 8px;
+    }
+    
+    .quote i.fa-quote-right {
+        margin-left: 8px;
+    }
+    
+    .btn { 
+        width: 45px; 
+        height: 45px; 
+    }
+}
+
+@media (max-width: 400px) {
+    h1 { 
+        font-size: 2rem; 
+    }
+    
+    .subtitle { 
+        font-size: 1rem; 
+    }
+    
+    .quote-text {
+        font-size: 1.1rem;
+    }
+    
+    .quote-container {
+        min-height: 130px;
+    }
+}
